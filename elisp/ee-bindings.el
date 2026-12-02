@@ -2,7 +2,7 @@
 
 ;; File name:     ee-bindings.el
 ;; Created:       2026-01-13
-;; Last modified: Tue Dec 01, 2026 20:41:24
+;; Last modified: Wed Dec 02, 2026 11:21:49
 ;; Purpose:       Replacing general.el, all non-use-package bindings to go here
 ;;
 ;; I find that which-key is still displaying incorrect text in some cases, and
@@ -29,43 +29,28 @@
 
 ;;; Code for keymaps and bindings.
 
-;;;; keymaps for `s-z' prefix
-
-(defvar-keymap my-s-z-s-prefix-map
-  :doc "Prefix map for `s-z' s"
+;;;; keymaps for `C-x M' prefix
+(defvar-keymap my-menu-s-prefix-map
+  :doc "Prefix map for `menu' s"
   "a" '("Ansi-term" . ansi-term)
   "e" '("Eshell" . eshell)
   "q" '("Quit". keyboard-quit)
   "t" '("Term" . term))
 
-
-(defvar-keymap my-s-z-prefix-map
-  :doc "Prefix map for `s-z'"
+(defvar-keymap my-menu-prefix-map
+  :doc "Prefix map for `menu'"
   "n" '("New buffer". aeh/new-untitled-buffer)
   "p" '("Politics" . thh-set-politics-directory)
   "q" '("Quit". keyboard-quit)
-  "s" `("Shells" . ,my-s-z-s-prefix-map)
+  "s" `("Shells" . ,my-menu-s-prefix-map)
   "t" '("Resize text" . text-scale-adjust)
   )
 
-;; "C-M-m" & "C-M-S-m" is effectively "M-RET"
-;; (keymap-global-set "s-z" `("Menu" . ,my-s-z-prefix-map))
-(keymap-global-set "C-c C-M-S-m" `("Menu" . ,my-s-z-prefix-map))
-(keymap-global-set "C-c C-M-S-n" `("Menu" . ,my-s-z-prefix-map))  ;; I mistakenly hit "n" a lot.
-
-
-;;;; keymaps for `C-;' prefix
-
-;; (defvar-keymap my-c-sc-prefix-map
-;;   :doc "Prefix map for `C-;'"
-;;   "d" '("Insert Date" . insert-date-time))
-
-;; (keymap-global-set "C-;" `("Menu" . ,my-c-sc-prefix-map))
+(keymap-global-set "C-x M" `("Menu" . ,my-menu-prefix-map))
 
 
 ;;; Alternate bindings for `insert-date-time'
 (keymap-global-set "C-M-S-i" 'insert-date-time)
-
 
 
 ;;; Markdown-Mode binding(s)
@@ -82,10 +67,6 @@
 
 (keymap-global-set "C-c C-x F" '("Copy full name to kill ring" . aeh/copy-full-file-name-to-kill-ring))
 (keymap-global-set "C-c C-x f" '("Copy fname to kill ring" . aeh/copy-fname-to-kill-ring))
-
-(keymap-global-set "s-t" '("Toggle hs at point" . hs-toggle-hiding))
-
-;;; code from original "ee-general.el" module, changed to use new binding functions.
 
 (keymap-global-set "C-<tab>" #'aeh/switch-to-previous-buffer)
 
