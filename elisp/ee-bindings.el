@@ -2,7 +2,7 @@
 
 ;; File name:     ee-bindings.el
 ;; Created:       2026-01-13
-;; Last modified: Tue Dec 01, 2026 20:33:39
+;; Last modified: Tue Dec 01, 2026 20:41:24
 ;; Purpose:       Replacing general.el, all non-use-package bindings to go here
 ;;
 ;; I find that which-key is still displaying incorrect text in some cases, and
@@ -74,7 +74,7 @@
 (defun add-markdown-bindings ()
   "Add `missing' markdown-mode bindings; executed via a hook."
   (interactive)
-  (keymap-set markdown-mode-map "C-c p" #'markdown-up-list))
+  (keymap-set markdown-mode-map "C-c u" #'markdown-up-list))
 (add-hook 'markdown-mode-hook #'add-markdown-bindings)
 
 
