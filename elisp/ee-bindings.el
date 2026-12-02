@@ -2,7 +2,7 @@
 
 ;; File name:     ee-bindings.el
 ;; Created:       2026-01-13
-;; Last modified: Sun Sep 27, 2026 20:14:11
+;; Last modified: Tue Dec 01, 2026 20:33:39
 ;; Purpose:       Replacing general.el, all non-use-package bindings to go here
 ;;
 ;; I find that which-key is still displaying incorrect text in some cases, and
@@ -35,17 +35,23 @@
   :doc "Prefix map for `s-z' s"
   "a" '("Ansi-term" . ansi-term)
   "e" '("Eshell" . eshell)
+  "q" '("Quit". keyboard-quit)
   "t" '("Term" . term))
+
 
 (defvar-keymap my-s-z-prefix-map
   :doc "Prefix map for `s-z'"
   "n" '("New buffer". aeh/new-untitled-buffer)
   "p" '("Politics" . thh-set-politics-directory)
+  "q" '("Quit". keyboard-quit)
   "s" `("Shells" . ,my-s-z-s-prefix-map)
   "t" '("Resize text" . text-scale-adjust)
   )
 
-(keymap-global-set "s-z" `("Menu" . ,my-s-z-prefix-map))
+;; "C-M-m" & "C-M-S-m" is effectively "M-RET"
+;; (keymap-global-set "s-z" `("Menu" . ,my-s-z-prefix-map))
+(keymap-global-set "C-c C-M-S-m" `("Menu" . ,my-s-z-prefix-map))
+(keymap-global-set "C-c C-M-S-n" `("Menu" . ,my-s-z-prefix-map))  ;; I mistakenly hit "n" a lot.
 
 
 ;;;; keymaps for `C-;' prefix
@@ -58,10 +64,8 @@
 
 
 ;;; Alternate bindings for `insert-date-time'
+(keymap-global-set "C-M-S-i" 'insert-date-time)
 
-(keymap-global-set "C-c M-i" 'insert-date-time)
-(keymap-global-set "s-c i" 'insert-date-time)
-(keymap-global-set "s-i" 'insert-date-time)
 
 
 ;;; Markdown-Mode binding(s)
@@ -70,7 +74,7 @@
 (defun add-markdown-bindings ()
   "Add `missing' markdown-mode bindings; executed via a hook."
   (interactive)
-  (keymap-set markdown-mode-map "M-p" #'markdown-up-list))
+  (keymap-set markdown-mode-map "C-c p" #'markdown-up-list))
 (add-hook 'markdown-mode-hook #'add-markdown-bindings)
 
 
