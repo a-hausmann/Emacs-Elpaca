@@ -1,7 +1,7 @@
 ;; -*- lexical-binding: t -*-
 ;; File name:     ee-completion.el
 ;; Created:       2023-07-22
-;; Last modified: Thu Oct 01, 2026 11:05:07
+;; Last modified: Sun Dec 06, 2026 23:13:58
 ;; Purpose:       Configure all completing-read framework.
 ;;                As of initial writing, this is: Consult, Vertigo, 
 ;;                Orderless, Marginalia, and Embark. Also use
@@ -50,7 +50,8 @@
          ("M-g m" . consult-mark)                  ; jump to marker in the mark-ring
          ("M-g M" . consult-global-mark)           ; jump to marker in the global mark-ring
          ("M-s x" . consult-xref)                  ; added 04/11/2026
-         :map minibuffer-local-map ("C-r" . consult-history))
+         :map minibuffer-local-map ("C-r" . consult-history)
+         :map isearch-mode-map ("M-l" . consult-line))
   :init
   ;; Optionally configure the register formatting. This improves the register
   ;; preview for `consult-register', `consult-register-load',
