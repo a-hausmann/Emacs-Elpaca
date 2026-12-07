@@ -1,7 +1,7 @@
 ;; -*- lexical-binding: t -*-
 ;; File name:     ee-completion.el
 ;; Created:       2023-07-22
-;; Last modified: Sun Dec 06, 2026 23:13:58
+;; Last modified: Mon Dec 07, 2026 9:46:19
 ;; Purpose:       Configure all completing-read framework.
 ;;                As of initial writing, this is: Consult, Vertigo, 
 ;;                Orderless, Marginalia, and Embark. Also use
@@ -24,13 +24,12 @@
   :ensure t
   :demand t
   :bind (
-         ("C-s" . isearch-forward)                 ; Still useful, consult has no better solution.
-         ("C-c C-r" . isearch-backward)            ; Still useful, consult has no better solution.
          ("C-c C-s" . consult-isearch-forward)     ; works in mini-buffer ONLY!
          ("C-c r" . consult-recent-file)           ; my original binding, doesn't work in mhtml-mode.
          ("M-s r" . consult-recent-file)           ; new, better binding, looks to work everywhere.
          ("C-S-s" . consult-line)                  ; my original binding, a little hard to type.
          ("M-s l" . consult-line)                  ; new, better binding, looks to work everywhere.
+         ("M-s L" . consult-line-multi)            ; new, find match in multiple buffers.
          ("M-s i" . consult-imenu)
          ("C-x c i" . consult-imenu)               ; second binding.
          ("C-x b" . consult-buffer)                ; orig. switch-to-buffer

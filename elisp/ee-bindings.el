@@ -2,7 +2,7 @@
 
 ;; File name:     ee-bindings.el
 ;; Created:       2026-01-13
-;; Last modified: Wed Dec 02, 2026 11:21:49
+;; Last modified: Mon Dec 07, 2026 9:29:12
 ;; Purpose:       Replacing general.el, all non-use-package bindings to go here
 ;;
 ;; I find that which-key is still displaying incorrect text in some cases, and
@@ -99,6 +99,7 @@
   (keymap-unset evil-normal-state-map "C-n" t)   ; This WORKS! 
   (keymap-unset evil-insert-state-map "C-p" t)   ; This WORKS! 
   (keymap-unset evil-insert-state-map "C-n" t)   ; This WORKS! 
+  (keymap-unset evil-normal-state-map "C-r" t)   ; This WORKS! 
   )
 
 (keymap-global-set "C-y" #'yank)               ; With the above, I may NOT need this but doesn't hurt.

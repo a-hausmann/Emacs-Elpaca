@@ -2,7 +2,7 @@
 ;; -*- lexical-binding: t -*-
 ;; File name:     ee-useful.el
 ;; Created:       2023-07-30
-;; Last modified: Mon Aug 31, 2026 14:04:08
+;; Last modified: Thu Oct 01, 2026 6:58:22
 ;; Purpose:       Some useful but minor functions.
 ;;
 
@@ -61,7 +61,7 @@
   (interactive)
   (switch-to-buffer (other-buffer (current-buffer) 1)))
 
-(keymap-global-set "C-c C-;" 'aeh/switch-to-previous-buffer)
+;; (keymap-global-set "C-c C-;" 'aeh/switch-to-previous-buffer)
 (keymap-global-set "C-<tab>" 'aeh/switch-to-previous-buffer)
 
 ;;; Kill other buffer and window

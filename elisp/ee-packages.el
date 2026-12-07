@@ -1,7 +1,7 @@
 ;; -*- lexical-binding: t -*-
 ;; File name:     ee-packages.el
 ;; Created:       2023-07-15
-;; Last modified: Mon Sep 21, 2026 16:47:59
+;; Last modified: Mon Dec 07, 2026 9:08:35
 ;; Purpose:       This is the main package loader/configurator for Emacs-Elpaca
 ;;
 

@@ -1,7 +1,7 @@
 ;;; Setups for editing -*- lexical-binding: t -*-
 ;; File name:     ee-editing.el
 ;; Created:       2023-07-30
-;; Last modified: Mon Sep 21, 2026 16:21:03
+;; Last modified: Mon Dec 07, 2026 9:38:45
 ;; Purpose:       Configure packages used in straight editing (not programming languages)
 ;;
 
@@ -194,8 +194,8 @@ This is designed to be used in a prog-mode-hook."
 (use-package undo-fu
   :after evil
   :defer 1
-  :bind ((:map evil-normal-state-map ("u" . undo-fu-only-undo))
-         (:map evil-normal-state-map ("C-r" . undo-fu-only-redo)))
+  :bind ((:map evil-normal-state-map ("C-/" . undo-fu-only-undo))
+         (:map evil-normal-state-map ("C-M-_" . undo-fu-only-redo)))
   ;; :config
   ;; (message "Loaded Undo-fu.")
   ;; (global-undo-tree-mode -1)
