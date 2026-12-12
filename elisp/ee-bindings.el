@@ -2,7 +2,7 @@
 
 ;; File name:     ee-bindings.el
 ;; Created:       2026-01-13
-;; Last modified: Mon Dec 07, 2026 9:29:12
+;; Last modified: Fri Dec 11, 2026 22:59:20
 ;; Purpose:       Replacing general.el, all non-use-package bindings to go here
 ;;
 ;; I find that which-key is still displaying incorrect text in some cases, and
@@ -31,7 +31,7 @@
 
 ;;;; keymaps for `C-x M' prefix
 (defvar-keymap my-menu-s-prefix-map
-  :doc "Prefix map for `menu' s"
+  :doc "Prefix map for `menu' s (Shells)"
   "a" '("Ansi-term" . ansi-term)
   "e" '("Eshell" . eshell)
   "q" '("Quit". keyboard-quit)
@@ -105,6 +105,7 @@
 (keymap-global-set "C-y" #'yank)               ; With the above, I may NOT need this but doesn't hurt.
 
 (keymap-global-set "s-d" #'duplicate-dwim)
+(keymap-global-set "C-x C-M-d" #'duplicate-dwim)
 
 ;; Version Control. `vc-pull' has no binding??? We can fix that.
 (keymap-global-set "C-x v p" #'vc-pull)
